@@ -1,0 +1,83 @@
+{
+    "board_type": "English",
+    "size": 7,
+    "action_history": [
+        {
+            "type": "move",
+            "from": [
+                5,
+                3
+            ],
+            "to": [
+                3,
+                3
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                3
+            ],
+            "to": [
+                4,
+                3
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                3,
+                1
+            ],
+            "to": [
+                3,
+                3
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                5,
+                4
+            ],
+            "to": [
+                3,
+                2
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                5
+            ],
+            "to": [
+                4,
+                3
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                4,
+                5
+            ],
+            "to": [
+                2,
+                5
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                0,
+                3
+            ],
+            "to": [
+                2,
+                3
+            ]
+        }
+    ]
+}

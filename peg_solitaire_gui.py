@@ -595,6 +595,8 @@ class PegSolitaireApp:
                                 # Re-initialize board and replay action history
                                 game_board = board.Board(board_type, size)
                                 replay_queue = list(loaded_data["action_history"])
+                                # set last replay time so the move doesn't play immediately - bug fix
+                                last_replay_time = pygame.time.get_ticks()
                                 self.action_history = (
                                     []
                                 )  # refilled as each action is replayed
