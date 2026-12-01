@@ -1,0 +1,454 @@
+{
+    "board_type": "Hexagon",
+    "size": 7,
+    "action_history": [
+        {
+            "type": "randomize",
+            "grid_snapshot": [
+                [
+                    "INVALID",
+                    "INVALID",
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "INVALID",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "INVALID"
+                ],
+                [
+                    "PEG",
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG"
+                ],
+                [
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "PEG"
+                ],
+                [
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "PEG",
+                    "PEG"
+                ],
+                [
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "INVALID",
+                    "INVALID"
+                ]
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                2
+            ],
+            "to": [
+                2,
+                4
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                0,
+                3
+            ],
+            "to": [
+                2,
+                3
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                3,
+                4
+            ],
+            "to": [
+                1,
+                2
+            ]
+        },
+        {
+            "type": "shuffle",
+            "grid_snapshot": [
+                [
+                    "INVALID",
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "INVALID",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "INVALID"
+                ],
+                [
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "PEG",
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG"
+                ],
+                [
+                    "INVALID",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "INVALID",
+                    "PEG",
+                    "EMPTY",
+                    "PEG",
+                    "INVALID",
+                    "INVALID"
+                ]
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                4,
+                0
+            ],
+            "to": [
+                2,
+                0
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                0
+            ],
+            "to": [
+                0,
+                2
+            ]
+        },
+        {
+            "type": "shuffle",
+            "grid_snapshot": [
+                [
+                    "INVALID",
+                    "INVALID",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "INVALID",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "INVALID"
+                ],
+                [
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "PEG"
+                ],
+                [
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "PEG"
+                ],
+                [
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY"
+                ],
+                [
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "INVALID",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "INVALID",
+                    "INVALID"
+                ]
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                3
+            ],
+            "to": [
+                2,
+                5
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                6
+            ],
+            "to": [
+                2,
+                4
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                4,
+                5
+            ],
+            "to": [
+                2,
+                5
+            ]
+        },
+        {
+            "type": "shuffle",
+            "grid_snapshot": [
+                [
+                    "INVALID",
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "INVALID",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "INVALID"
+                ],
+                [
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "EMPTY",
+                    "PEG",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY"
+                ],
+                [
+                    "INVALID",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "EMPTY",
+                    "PEG",
+                    "INVALID"
+                ],
+                [
+                    "INVALID",
+                    "INVALID",
+                    "PEG",
+                    "PEG",
+                    "EMPTY",
+                    "INVALID",
+                    "INVALID"
+                ]
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                3,
+                2
+            ],
+            "to": [
+                1,
+                2
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                1,
+                1
+            ],
+            "to": [
+                1,
+                3
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                4
+            ],
+            "to": [
+                0,
+                2
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                3,
+                4
+            ],
+            "to": [
+                3,
+                2
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                4,
+                1
+            ],
+            "to": [
+                2,
+                1
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                2,
+                1
+            ],
+            "to": [
+                4,
+                3
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                6,
+                2
+            ],
+            "to": [
+                6,
+                4
+            ]
+        },
+        {
+            "type": "move",
+            "from": [
+                6,
+                4
+            ],
+            "to": [
+                4,
+                6
+            ]
+        }
+    ]
+}
