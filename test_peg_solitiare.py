@@ -1,3 +1,4 @@
+import copy
 import json
 import os
 import unittest
@@ -572,6 +573,131 @@ class TestGamePersistence(unittest.TestCase):
                 replayed_board.board = action["grid_snapshot"]
 
         self.assertEqual(replayed_board.board, snapshot_grid)
+
+
+#
+# helper function
+def replay_actions(board_type, size, actions):
+    """Rebuilds game from a saved action history like the GUI replay does."""
+    board = Board(board_type, size)
+    # go through each action
+    for action in actions:
+        # if it is a regular move, then make that move
+        if action["type"] == "move":
+            assert board.make_move(action["from"], action["to"])
+        # if not than its a snapshot from randomize or shuffle
+        else:
+            # set it to that snapshot
+            board.set_board_grid(action["grid_snapshot"])
+    # get back the board
+    return board
+
+
+class TestRecordAndReplay(unittest.TestCase):
+    """Records games as action histories, saves/loads them, and replays them."""
+
+    def setUp(self):
+        self.test_filename = "test_replay_temp.json"
+        self.test_filepath = os.path.join("saved_games", self.test_filename)
+
+    def tearDown(self):
+        if os.path.exists(self.test_filepath):
+            os.remove(self.test_filepath)
+
+    def save_and_load(self, board_type, size, actions):
+        # save a game into game logger
+        GameLogger.save_game(
+            board_type, size, actions, custom_filename=self.test_filename
+        )
+        # load that game from game logger
+        return GameLogger.load_game(self.test_filepath)
+
+    def play_automated(self, game, actions):
+        """Plays automated moves until over recording each like the GUI."""
+        # While the game is not over
+        while game.game_over_check():
+            # Make an automated move
+            start, end = game.make_automated_move()
+            # add the move to the actions
+            actions.append({"type": "move", "from": start, "to": end})
+
+    # test the recording, saving, and loading of manual game
+    def test_manual_game_record_save_load_replay(self):
+        actions = [
+            {"type": "move", "from": s, "to": e}
+            # winning playthrough from earlier
+            for s, e in TestWinningPlaythrough.ENGLISH_7_SOLUTION
+        ]
+        loaded = self.save_and_load("English", 7, actions)
+        replayed = replay_actions(
+            loaded["board_type"], loaded["size"], loaded["action_history"]
+        )
+        # check peg count
+        self.assertEqual(replayed.count_pegs(), 1)
+        # check win
+        self.assertTrue(replayed.check_win())
+        # check rating
+        self.assertEqual(replayed.get_rating(), "Rating: Outstanding (1 marble left)")
+
+    # test recording, saving, and loading of automatic play
+    def test_automated_game_record_save_load_replay(self):
+        # for every board type
+        for board_type in Board.VALID_TYPES:
+            # for every size
+            for size in Board.VALID_SIZES:
+                # test each combo
+                with self.subTest(board_type=board_type, size=size):
+                    game = Board(board_type, size)
+                    actions = []
+                    # play the game automatically
+                    self.play_automated(game, actions)
+
+                    # load game
+                    loaded = self.save_and_load(board_type, size, actions)
+                    replayed = replay_actions(
+                        loaded["board_type"], loaded["size"], loaded["action_history"]
+                    )
+                    # check that they are equal
+                    self.assertEqual(replayed.board, game.board)
+                    self.assertFalse(replayed.game_over_check())
+
+    def test_replay_keeps_moves_and_snapshots_in_order(self):
+        """A shuffle or randomize in the middle of a game replays at the right spot."""
+        # testing both forms of randomization
+        for action_type in ("shuffle", "randomize"):
+            # testing each one
+            with self.subTest(action_type=action_type):
+                # Engilsh 7 board
+                game = Board("English", 7)
+                # the actions
+                actions = []
+
+                # Play first three moves of the known winning solution
+                for start, end in TestWinningPlaythrough.ENGLISH_7_SOLUTION[:3]:
+                    game.make_move(start, end)
+                    actions.append({"type": "move", "from": start, "to": end})
+
+                # Shuffle/randomize the board, then record the new layout
+                # shuffle for shuffle test
+                if action_type == "shuffle":
+                    game.shuffle_board()
+                # randomize for randomize test
+                else:
+                    game.randomize_layout()
+                # add the action
+                actions.append(
+                    {"type": action_type, "grid_snapshot": copy.deepcopy(game.board)}
+                )
+
+                # Play the rest of the game automatically (moves performed after snapshot)
+                self.play_automated(game, actions)
+
+                # Save, load, and replay the  game
+                loaded = self.save_and_load("English", 7, actions)
+                replayed = replay_actions("English", 7, loaded["action_history"])
+
+                # The replay should end on same board as original (check that they are the same)
+                self.assertEqual(replayed.board, game.board)
 
 
 # =========== Run the tests=================
